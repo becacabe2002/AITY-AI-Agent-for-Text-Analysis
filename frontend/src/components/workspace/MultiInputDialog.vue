@@ -81,7 +81,7 @@ async function run(): Promise<void> {
       <Message v-if="sameDocument" severity="info" size="small">
         Same document — this compares the models, not the content
       </Message>
-      <ModelPicker v-model="choice" />
+      <ModelPicker v-model="choice" sends="analyses" />
       <p v-if="!isComparison" class="meta">
         Only ok analyses, at most one per document, 2–5 in total
       </p>

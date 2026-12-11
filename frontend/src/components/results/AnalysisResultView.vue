@@ -19,6 +19,7 @@ import type { Stat } from '@/lib/results'
 import { useProvidersStore } from '@/stores/providers'
 import { useWorkspaceStore } from '@/stores/workspace'
 
+import AiNotice from './AiNotice.vue'
 import FailedNotice from './FailedNotice.vue'
 import ResultHeader from './ResultHeader.vue'
 import StatsPanel from './StatsPanel.vue'
@@ -138,6 +139,7 @@ function confirmDelete(): void {
           </li>
         </ul>
       </section>
+      <AiNotice :model="providers.fullLabel(analysis.provider, analysis.model)" kind="analysis" />
     </template>
 
     <StatsPanel :stats="stats" :source="analysis.sustainability.estimation_source" />

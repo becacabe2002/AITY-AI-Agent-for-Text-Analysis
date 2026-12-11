@@ -1,4 +1,4 @@
-<!-- Provider/model Select grouped by provider (GET /providers) with latency, cost/privacy and key hints. -->
+<!-- Provider/model Select grouped by provider (GET /providers) with latency, cost, privacy (what is sent to a cloud provider) and key hints. -->
 <script setup lang="ts">
 import Message from 'primevue/message'
 import Select from 'primevue/select'
@@ -6,6 +6,7 @@ import { computed, onMounted } from 'vue'
 
 import type { ProviderName } from '@/api/types'
 import { BUILTIN_PROVIDER, latencyHint } from '@/lib/constants'
+import { cloudModelHint, type SentContent } from '@/lib/notices'
 import { useApiKeysStore } from '@/stores/apikeys'
 import { useProvidersStore } from '@/stores/providers'
 
@@ -15,6 +16,13 @@ export interface ModelChoice {
 }
 
 const choice = defineModel<ModelChoice | null>({ required: true })
+const props = withDefaults(
+  defineProps<{
+    /** What a cloud call sends: the document text (Analyse) or the analyses (Compare/Synthesise). */
+    sends?: SentContent
+  }>(),
+  { sends: 'document' },
+)
 
 const providers = useProvidersStore()
 const keys = useApiKeysStore()
@@ -82,7 +90,7 @@ onMounted(async () => {
     </Select>
     <span v-if="hint" class="help">{{ hint }}</span>
     <span v-if="choice && isBuiltin" class="help">Free · your text stays on our server</span>
-    <span v-else-if="choice" class="help">Needs your {{ providerName }} API key</span>
+    <span v-else-if="choice" class="help">{{ cloudModelHint(providerName, props.sends) }}</span>
   </div>
   <Message v-if="keyMissing" severity="warn" size="small">
     You have no {{ providerName }} key yet. Add one in

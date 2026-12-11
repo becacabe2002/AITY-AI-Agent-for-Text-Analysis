@@ -12,6 +12,7 @@ import type { Stat } from '@/lib/results'
 import { useProvidersStore } from '@/stores/providers'
 import { useWorkspaceStore } from '@/stores/workspace'
 
+import AiNotice from './AiNotice.vue'
 import FailedNotice from './FailedNotice.vue'
 import InputCard from './InputCard.vue'
 import ResultHeader from './ResultHeader.vue'
@@ -118,6 +119,10 @@ function confirmDelete(): void {
         </ul>
         <span v-if="!synthesis.payload.shared_topics.length" class="meta">None</span>
       </section>
+      <AiNotice
+        :model="providers.fullLabel(synthesis.provider, synthesis.model)"
+        kind="synthesis"
+      />
     </template>
 
     <StatsPanel :stats="stats" :source="source" :note="note" />

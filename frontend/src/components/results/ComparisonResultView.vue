@@ -12,6 +12,7 @@ import { noEstimateText, verdictText } from '@/lib/sustainability'
 import { useProvidersStore } from '@/stores/providers'
 import { useWorkspaceStore } from '@/stores/workspace'
 
+import AiNotice from './AiNotice.vue'
 import FailedNotice from './FailedNotice.vue'
 import InputCard from './InputCard.vue'
 import ResultHeader from './ResultHeader.vue'
@@ -120,6 +121,10 @@ function confirmDelete(): void {
           </div>
         </template>
       </div>
+      <AiNotice
+        :model="providers.fullLabel(comparison.provider, comparison.model)"
+        kind="comparison"
+      />
     </template>
 
     <div class="card sunk verdict">
